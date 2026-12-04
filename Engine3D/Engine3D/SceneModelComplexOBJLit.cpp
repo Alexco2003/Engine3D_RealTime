@@ -73,7 +73,7 @@ int RunSceneModelComplexOBJLit() {
     Shader ourShader("shaders/basic.vert", "shaders/basic.frag");
 
     // LOAD 3D MODEL WITH ASSIMP
-    Model myModel("models/venevo/venevo.obj");
+    Model myModel("models/koenigsegg/koenigsegg.obj");
 
     // 4. THE RENDER LOOP
     while (!glfwWindowShouldClose(window)) {

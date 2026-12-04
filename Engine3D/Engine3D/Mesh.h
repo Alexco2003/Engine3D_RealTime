@@ -24,6 +24,13 @@ struct Texture {
     std::string path;  // The file path of the image (useful to avoid loading the same image twice)
 };
 
+// Holds fallback material colors read from .mtl (Kd, Ks, Ns)
+struct MeshMaterial {
+    glm::vec3 diffuse = glm::vec3(0.8f, 0.8f, 0.8f);
+    glm::vec3 specular = glm::vec3(0.5f, 0.5f, 0.5f);
+    float shininess = 32.0f;
+};
+
 class Mesh {
 public:
     // Mesh data
@@ -32,11 +39,17 @@ public:
     std::vector<Texture>      textures; // Images applied to the mesh
     unsigned int VAO;                   // The "manager" ID that holds all our buffer settings
 
+    MeshMaterial material;
+    bool hasMaterial;
+
     // Constructor: gets the data and sets up the buffers automatically
-    Mesh(std::vector<Vertex> vertices, std::vector<unsigned int> indices, std::vector<Texture> textures) {
+    Mesh(std::vector<Vertex> vertices, std::vector<unsigned int> indices, std::vector<Texture> textures,
+        MeshMaterial material = MeshMaterial(), bool hasMaterial = false) {
         this->vertices = vertices;
         this->indices = indices;
         this->textures = textures;
+        this->material = material;
+        this->hasMaterial = hasMaterial;
 
         // Now that we have the data, configure the graphics card
         setupMesh();
@@ -48,9 +61,18 @@ public:
         unsigned int diffuseNr = 1;
         unsigned int specularNr = 1;
 
+        if (hasMaterial) {
+            shader.setVec3("material.specular", material.specular);
+            shader.setFloat("material.shininess", material.shininess);
+        }
+
         if (textures.empty()) {
-            // Tell the shader this mesh has no texture, so it falls back to material color
+            // Tell the shader this mesh has no texture, so it uses the .mtl color
             shader.setBool("hasTexture", false);
+            if (hasMaterial) {
+                shader.setVec3("material.ambient", material.diffuse);
+                shader.setVec3("material.diffuse", material.diffuse);
+            }
         }
         else {
             shader.setBool("hasTexture", true);

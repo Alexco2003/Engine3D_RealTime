@@ -57,6 +57,9 @@
     <ClCompile Include="SceneModelComplexOBJLit.cpp">
       <Filter>Scenes</Filter>
     </ClCompile>
+    <ClCompile Include="SceneModelVenenoHybridMTL.cpp">
+      <Filter>Scenes</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Camera.h">

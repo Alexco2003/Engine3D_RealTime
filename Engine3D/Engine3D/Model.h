@@ -116,7 +116,10 @@ private:
                 indices.push_back(face.mIndices[j]);
         }
 
-        // 3. Process material textures (diffuse & specular maps)
+        // 3. Process material textures (diffuse & specular maps) and .mtl colors
+        MeshMaterial meshMat;
+        bool hasMat = false;
+
         if (mesh->mMaterialIndex >= 0) {
             aiMaterial* material = scene->mMaterials[mesh->mMaterialIndex];
 
@@ -127,10 +130,24 @@ private:
             // Load specular maps (shininess/reflection textures)
             std::vector<Texture> specularMaps = loadMaterialTextures(material, aiTextureType_SPECULAR, "texture_specular");
             textures.insert(textures.end(), specularMaps.begin(), specularMaps.end());
+
+            // Read .mtl material colors (Kd, Ks, Ns)
+            aiColor3D color(0.8f, 0.8f, 0.8f);
+            if (material->Get(AI_MATKEY_COLOR_DIFFUSE, color) == AI_SUCCESS) {
+                meshMat.diffuse = glm::vec3(color.r, color.g, color.b);
+                hasMat = true;
+            }
+            if (material->Get(AI_MATKEY_COLOR_SPECULAR, color) == AI_SUCCESS) {
+                meshMat.specular = glm::vec3(color.r, color.g, color.b);
+            }
+            float shininess = 32.0f;
+            if (material->Get(AI_MATKEY_SHININESS, shininess) == AI_SUCCESS && shininess > 0.0f) {
+                meshMat.shininess = shininess;
+            }
         }
 
         // Return a new Mesh object built with the data we just extracted
-        return Mesh(vertices, indices, textures);
+        return Mesh(vertices, indices, textures, meshMat, hasMat);;
     }
 
     // Checks all material textures of a given type and loads them if they haven't been loaded yet
@@ -172,6 +189,7 @@ private:
         glGenTextures(1, &textureID);
 
         int width, height, nrComponents;
+        stbi_set_flip_vertically_on_load(false);
         unsigned char* data = stbi_load(filename.c_str(), &width, &height, &nrComponents, 0);
         if (data) {
             // Determine the color format based on the number of channels in the image
