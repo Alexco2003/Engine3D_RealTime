@@ -16,11 +16,14 @@
 #include <vector>
 #include <iostream>
 
+#include "stb_image.h"
+
 class Model {
 public:
     // A model can be made of multiple meshes (e.g. a car has a mesh for the body, and meshes for the wheels)
     std::vector<Mesh> meshes;
     std::string directory;
+    std::vector<Texture> textures_loaded; // Stores all textures loaded so far to avoid duplicates
 
     // Constructor: give it a file path (like "house.obj") and it loads it
     Model(std::string const& path) {
@@ -113,8 +116,93 @@ private:
                 indices.push_back(face.mIndices[j]);
         }
 
+        // 3. Process material textures (diffuse & specular maps)
+        if (mesh->mMaterialIndex >= 0) {
+            aiMaterial* material = scene->mMaterials[mesh->mMaterialIndex];
+
+            // Load diffuse maps (base color textures)
+            std::vector<Texture> diffuseMaps = loadMaterialTextures(material, aiTextureType_DIFFUSE, "texture_diffuse");
+            textures.insert(textures.end(), diffuseMaps.begin(), diffuseMaps.end());
+
+            // Load specular maps (shininess/reflection textures)
+            std::vector<Texture> specularMaps = loadMaterialTextures(material, aiTextureType_SPECULAR, "texture_specular");
+            textures.insert(textures.end(), specularMaps.begin(), specularMaps.end());
+        }
+
         // Return a new Mesh object built with the data we just extracted
         return Mesh(vertices, indices, textures);
+    }
+
+    // Checks all material textures of a given type and loads them if they haven't been loaded yet
+    std::vector<Texture> loadMaterialTextures(aiMaterial* mat, aiTextureType type, std::string typeName) {
+        std::vector<Texture> textures;
+        for (unsigned int i = 0; i < mat->GetTextureCount(type); i++) {
+            aiString str;
+            mat->GetTexture(type, i, &str);
+
+            // Check if this texture was already loaded before
+            bool skip = false;
+            for (unsigned int j = 0; j < textures_loaded.size(); j++) {
+                if (textures_loaded[j].path == str.C_Str()) {
+                    textures.push_back(textures_loaded[j]);
+                    skip = true;
+                    break;
+                }
+            }
+
+            // If not loaded yet, load it from disk and cache it
+            if (!skip) {
+                Texture texture;
+                texture.id = TextureFromFile(str.C_Str(), this->directory);
+                texture.type = typeName;
+                texture.path = str.C_Str();
+                textures.push_back(texture);
+                textures_loaded.push_back(texture);
+            }
+        }
+        return textures;
+    }
+
+    // Loads an image file from disk using stb_image and uploads it to OpenGL as a 2D texture
+    unsigned int TextureFromFile(const char* path, const std::string& directory) {
+        std::string filename = std::string(path);
+        filename = directory + '/' + filename;
+
+        unsigned int textureID;
+        glGenTextures(1, &textureID);
+
+        int width, height, nrComponents;
+        unsigned char* data = stbi_load(filename.c_str(), &width, &height, &nrComponents, 0);
+        if (data) {
+            // Determine the color format based on the number of channels in the image
+            GLenum format = GL_RGB;
+            if (nrComponents == 1)
+                format = GL_RED;
+            else if (nrComponents == 3)
+                format = GL_RGB;
+            else if (nrComponents == 4)
+                format = GL_RGBA;
+
+            // Upload pixel data to the GPU and generate mipmaps (smaller versions for distant rendering)
+            glBindTexture(GL_TEXTURE_2D, textureID);
+            glTexImage2D(GL_TEXTURE_2D, 0, format, width, height, 0, format, GL_UNSIGNED_BYTE, data);
+            glGenerateMipmap(GL_TEXTURE_2D);
+
+            // Set texture wrapping (repeat) and filtering (smooth transitions)
+            glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_REPEAT);
+            glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_REPEAT);
+            glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR_MIPMAP_LINEAR);
+            glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
+
+            // Free the image memory on the CPU now that it lives on the GPU
+            stbi_image_free(data);
+        }
+        else {
+            std::cout << "Texture failed to load at path: " << filename << std::endl;
+            stbi_image_free(data);
+        }
+
+        return textureID;
     }
 };
 #endif

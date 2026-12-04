@@ -45,10 +45,43 @@ public:
     // Function to draw the mesh on the screen
     void Draw(Shader& shader) {
 
+        unsigned int diffuseNr = 1;
+        unsigned int specularNr = 1;
+
+        if (textures.empty()) {
+            // Tell the shader this mesh has no texture, so it falls back to material color
+            shader.setBool("hasTexture", false);
+        }
+        else {
+            shader.setBool("hasTexture", true);
+
+            for (unsigned int i = 0; i < textures.size(); i++) {
+                // Activate the proper texture unit before binding (GL_TEXTURE0, GL_TEXTURE1, ...)
+                glActiveTexture(GL_TEXTURE0 + i);
+
+                // Retrieve texture number (e.g. the "1" in texture_diffuse1)
+                std::string number;
+                std::string name = textures[i].type;
+                if (name == "texture_diffuse")
+                    number = std::to_string(diffuseNr++);
+                else if (name == "texture_specular")
+                    number = std::to_string(specularNr++);
+
+                // Tell the shader which texture unit this sampler should read from
+                shader.setInt((name + number).c_str(), i);
+
+                // Bind the actual texture ID to the active texture unit
+                glBindTexture(GL_TEXTURE_2D, textures[i].id);
+            }
+        }
+
         // Draw the mesh
         glBindVertexArray(VAO); // Tell OpenGL to use our mesh's settings
         glDrawElements(GL_TRIANGLES, static_cast<unsigned int>(indices.size()), GL_UNSIGNED_INT, 0); // Draw the triangles
         glBindVertexArray(0);   // Clean up (unbind)
+
+        // Reset active texture unit back to default (good practice)
+        glActiveTexture(GL_TEXTURE0);
     }
 
 private:
