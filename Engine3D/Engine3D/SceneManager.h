@@ -8,3 +8,5 @@ int RunSceneModelComplexOBJ();
 int RunSceneModelX();
 int RunSceneModel3DS();
 int RunSceneModelMS3D();
+int RunSceneCubeTextured();
+int RunSceneModelComplexOBJLit();

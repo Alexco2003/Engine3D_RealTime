@@ -185,6 +185,8 @@ private:
 
             // Upload pixel data to the GPU and generate mipmaps (smaller versions for distant rendering)
             glBindTexture(GL_TEXTURE_2D, textureID);
+            // Disable byte-alignment restriction so images of any width (even non-multiples of 4) load safely
+            glPixelStorei(GL_UNPACK_ALIGNMENT, 1);
             glTexImage2D(GL_TEXTURE_2D, 0, format, width, height, 0, format, GL_UNSIGNED_BYTE, data);
             glGenerateMipmap(GL_TEXTURE_2D);
 

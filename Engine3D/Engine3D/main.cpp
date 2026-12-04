@@ -14,6 +14,8 @@ int main() {
         std::cout << "5. Boxman Character (.x)\n";
         std::cout << "6. House Environment (.3ds)\n";
         std::cout << "7. Sword Prop (.ms3d)\n";
+		std::cout << "8. Textured Cube\n";
+		std::cout << "9. Complex Car Koenigsegg with Lighting (.obj)\n";
         std::cout << "0. Exit Engine\n";
         std::cout << "Select a scene to run: ";
 
@@ -27,6 +29,8 @@ int main() {
         case 5: RunSceneModelX(); break;
         case 6: RunSceneModel3DS(); break;
         case 7: RunSceneModelMS3D(); break;
+        case 8: RunSceneCubeTextured(); break;
+        case 9: RunSceneModelComplexOBJLit(); break;
         case 0: std::cout << "Exiting...\n"; break;
         default: std::cout << "Invalid choice! Try again.\n"; break;
         }

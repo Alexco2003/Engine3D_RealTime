@@ -137,11 +137,14 @@
     <ClCompile Include="main.cpp" />
     <ClCompile Include="SceneBlank.cpp" />
     <ClCompile Include="SceneCube.cpp" />
+    <ClCompile Include="SceneCubeTextured.cpp" />
     <ClCompile Include="SceneModel3DS.cpp" />
     <ClCompile Include="SceneModelComplexOBJ.cpp" />
+    <ClCompile Include="SceneModelComplexOBJLit.cpp" />
     <ClCompile Include="SceneModelMS3D.cpp" />
     <ClCompile Include="SceneModelPyramidOBJ.cpp" />
     <ClCompile Include="SceneModelX.cpp" />
+    <ClCompile Include="stb_image.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Camera.h" />
@@ -149,6 +152,7 @@
     <ClInclude Include="Model.h" />
     <ClInclude Include="SceneManager.h" />
     <ClInclude Include="Shader.h" />
+    <ClInclude Include="stb_image.h" />
   </ItemGroup>
   <ItemGroup>
     <None Include="packages.config" />
