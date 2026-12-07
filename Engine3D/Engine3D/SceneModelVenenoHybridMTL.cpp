@@ -79,6 +79,8 @@ int RunSceneModelVenenoHybridMTL() {
     // LOAD 3D MODEL WITH ASSIMP
     Model myModel("models/venevo/venevo.obj");
 
+    std::cout << "\n";
+
     // 4. THE RENDER LOOP
     while (!glfwWindowShouldClose(window)) {
         // Calculate deltaTime so movement speed is consistent on all computers

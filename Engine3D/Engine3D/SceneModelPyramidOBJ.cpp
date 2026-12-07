@@ -73,7 +73,9 @@ int RunSceneModelPyramidOBJ() {
     Shader ourShader("shaders/basic_unlit.vert", "shaders/basic_unlit.frag");
 
     // LOAD 3D MODEL WITH ASSIMP
-    Model myModel("models/pyramid.obj");
+    Model myModel("models/pyramid.obj", false);
+
+    std::cout << "\n";
 
     // 4. THE RENDER LOOP
     while (!glfwWindowShouldClose(window)) {

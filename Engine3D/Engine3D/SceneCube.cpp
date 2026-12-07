@@ -101,6 +101,8 @@ int RunSceneCube() {
     // Create the actual Mesh object
     Mesh myCube(cubeVertices, cubeIndices, emptyTextures);
 
+    std::cout << "\n";
+
     // 4. THE RENDER LOOP
     while (!glfwWindowShouldClose(window)) {
         // Calculate deltaTime so movement speed is consistent on all computers

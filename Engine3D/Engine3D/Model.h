@@ -24,9 +24,13 @@ public:
     std::vector<Mesh> meshes;
     std::string directory;
     std::vector<Texture> textures_loaded; // Stores all textures loaded so far to avoid duplicates
+    std::vector<std::string> textures_failed; // Avoids retrying missing texture paths
+    bool loadTexturesEnabled = true;
 
     // Constructor: give it a file path (like "house.obj") and it loads it
-    Model(std::string const& path) {
+    // Pass loadTextures = false for untextured / flat-shaded models to skip external image lookups
+    Model(std::string const& path, bool loadTextures = true)
+        : loadTexturesEnabled(loadTextures) {
         loadModel(path);
     }
 
@@ -41,8 +45,8 @@ private:
     void loadModel(std::string const& path) {
         Assimp::Importer importer;
 
-        // Read the file and tell Assimp to automatically turn everything into triangles and flip textures if needed
-        const aiScene* scene = importer.ReadFile(path, aiProcess_Triangulate | aiProcess_FlipUVs);
+        // Read the file: triangulate polygons, flip UVs, and generate normals if missing
+        const aiScene* scene = importer.ReadFile(path, aiProcess_Triangulate | aiProcess_FlipUVs | aiProcess_GenNormals);
 
         // Check if something went wrong (file not found, corrupted, etc.)
         if (!scene || scene->mFlags & AI_SCENE_FLAGS_INCOMPLETE || !scene->mRootNode) {
@@ -123,13 +127,15 @@ private:
         if (mesh->mMaterialIndex >= 0) {
             aiMaterial* material = scene->mMaterials[mesh->mMaterialIndex];
 
-            // Load diffuse maps (base color textures)
-            std::vector<Texture> diffuseMaps = loadMaterialTextures(material, aiTextureType_DIFFUSE, "texture_diffuse");
-            textures.insert(textures.end(), diffuseMaps.begin(), diffuseMaps.end());
+            if (loadTexturesEnabled) {
+                // Load diffuse maps (base color textures)
+                std::vector<Texture> diffuseMaps = loadMaterialTextures(material, aiTextureType_DIFFUSE, "texture_diffuse");
+                textures.insert(textures.end(), diffuseMaps.begin(), diffuseMaps.end());
 
-            // Load specular maps (shininess/reflection textures)
-            std::vector<Texture> specularMaps = loadMaterialTextures(material, aiTextureType_SPECULAR, "texture_specular");
-            textures.insert(textures.end(), specularMaps.begin(), specularMaps.end());
+                // Load specular maps (shininess/reflection textures)
+                std::vector<Texture> specularMaps = loadMaterialTextures(material, aiTextureType_SPECULAR, "texture_specular");
+                textures.insert(textures.end(), specularMaps.begin(), specularMaps.end());
+            }
 
             // Read .mtl material colors (Kd, Ks, Ns)
             aiColor3D color(0.8f, 0.8f, 0.8f);
@@ -157,7 +163,7 @@ private:
             aiString str;
             mat->GetTexture(type, i, &str);
 
-            // Check if this texture was already loaded before
+            // Check if this texture was already loaded or previously failed
             bool skip = false;
             for (unsigned int j = 0; j < textures_loaded.size(); j++) {
                 if (textures_loaded[j].path == str.C_Str()) {
@@ -166,15 +172,29 @@ private:
                     break;
                 }
             }
-
-            // If not loaded yet, load it from disk and cache it
             if (!skip) {
-                Texture texture;
-                texture.id = TextureFromFile(str.C_Str(), this->directory);
-                texture.type = typeName;
-                texture.path = str.C_Str();
-                textures.push_back(texture);
-                textures_loaded.push_back(texture);
+                for (const auto& failedPath : textures_failed) {
+                    if (failedPath == str.C_Str()) {
+                        skip = true;
+                        break;
+                    }
+                }
+            }
+
+            // If not loaded yet, load it from disk and cache it (skip if file is missing)
+            if (!skip) {
+                unsigned int texID = TextureFromFile(str.C_Str(), this->directory);
+                if (texID != 0) {
+                    Texture texture;
+                    texture.id = texID;
+                    texture.type = typeName;
+                    texture.path = str.C_Str();
+                    textures.push_back(texture);
+                    textures_loaded.push_back(texture);
+                }
+                else {
+                    textures_failed.push_back(str.C_Str());
+                }
             }
         }
         return textures;
@@ -218,8 +238,10 @@ private:
             stbi_image_free(data);
         }
         else {
-            std::cout << "Texture failed to load at path: " << filename << std::endl;
+            std::cout << "Texture failed to load at path: " << filename << " (falling back to material color)" << std::endl;
+            glDeleteTextures(1, &textureID);
             stbi_image_free(data);
+            return 0;
         }
 
         return textureID;

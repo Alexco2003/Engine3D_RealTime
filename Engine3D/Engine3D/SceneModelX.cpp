@@ -73,7 +73,9 @@ int RunSceneModelX() {
     Shader ourShader("shaders/basic_unlit.vert", "shaders/basic_unlit.frag");
 
     // LOAD 3D MODEL WITH ASSIMP
-    Model myModel("models/boxman.x");
+    Model myModel("models/boxman.x", false);
+
+    std::cout << "\n";
 
     // 4. THE RENDER LOOP
     while (!glfwWindowShouldClose(window)) {

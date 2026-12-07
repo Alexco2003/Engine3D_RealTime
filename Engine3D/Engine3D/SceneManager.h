@@ -11,3 +11,4 @@ int RunSceneModelMS3D();
 int RunSceneCubeTextured();
 int RunSceneModelComplexOBJLit();
 int RunSceneModelVenenoHybridMTL();
+int RunSceneHierarchy();

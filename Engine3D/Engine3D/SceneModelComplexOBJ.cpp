@@ -73,7 +73,9 @@ int RunSceneModelComplexOBJ() {
     Shader ourShader("shaders/basic_unlit.vert", "shaders/basic_unlit.frag");
 
     // LOAD 3D MODEL WITH ASSIMP
-    Model myModel("models/koenigsegg_agera.obj");
+    Model myModel("models/koenigsegg_agera.obj", false);
+
+    std::cout << "\n";
 
     // 4. THE RENDER LOOP
     while (!glfwWindowShouldClose(window)) {

@@ -73,7 +73,9 @@ int RunSceneModelMS3D() {
     Shader ourShader("shaders/basic_unlit.vert", "shaders/basic_unlit.frag");
 
     // LOAD 3D MODEL WITH ASSIMP
-    Model myModel("models/sword.ms3d");
+    Model myModel("models/sword.ms3d", false);
+
+    std::cout << "\n";
 
     // 4. THE RENDER LOOP
     while (!glfwWindowShouldClose(window)) {

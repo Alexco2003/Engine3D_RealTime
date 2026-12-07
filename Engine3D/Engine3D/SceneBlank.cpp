@@ -67,6 +67,8 @@ int RunSceneBlank() {
     // ENABLE DEPTH TEST: Tells OpenGL to draw things in front over things in the back
     glEnable(GL_DEPTH_TEST);
 
+    std::cout << "\n";
+
     // 4. THE RENDER LOOP
     while (!glfwWindowShouldClose(window)) {
         // Calculate deltaTime so movement speed is consistent on all computers

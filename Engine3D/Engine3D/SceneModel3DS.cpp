@@ -73,7 +73,7 @@ int RunSceneModel3DS() {
     Shader ourShader("shaders/basic_unlit.vert", "shaders/basic_unlit.frag");
 
     // LOAD 3D MODEL WITH ASSIMP
-    Model myModel("models/house.3ds");
+    Model myModel("models/house.3ds", false);
 
     // 4. THE RENDER LOOP
     while (!glfwWindowShouldClose(window)) {
@@ -81,6 +81,8 @@ int RunSceneModel3DS() {
         float currentFrame = static_cast<float>(glfwGetTime());
         deltaTime = currentFrame - lastFrame;
         lastFrame = currentFrame;
+
+        std::cout << "\n";
 
         // Check if the user pressed any keys (like WASD)
         processInput(window);

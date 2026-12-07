@@ -138,6 +138,7 @@
     <ClCompile Include="SceneBlank.cpp" />
     <ClCompile Include="SceneCube.cpp" />
     <ClCompile Include="SceneCubeTextured.cpp" />
+    <ClCompile Include="SceneHierarchy.cpp" />
     <ClCompile Include="SceneModel3DS.cpp" />
     <ClCompile Include="SceneModelComplexOBJ.cpp" />
     <ClCompile Include="SceneModelComplexOBJLit.cpp" />
@@ -153,6 +154,7 @@
     <ClInclude Include="Mesh.h" />
     <ClInclude Include="Model.h" />
     <ClInclude Include="SceneManager.h" />
+    <ClInclude Include="SceneNode.h" />
     <ClInclude Include="Shader.h" />
     <ClInclude Include="stb_image.h" />
   </ItemGroup>
