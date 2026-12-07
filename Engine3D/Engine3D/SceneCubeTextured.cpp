@@ -13,6 +13,7 @@
 #include "Camera.h"
 #include "Shader.h"
 #include "Mesh.h"
+#include "LightVisualizer.h"
 
 #include "stb_image.h"
 
@@ -82,7 +83,7 @@ int RunSceneCubeTextured() {
     glfwWindowHint(GLFW_OPENGL_PROFILE, GLFW_OPENGL_CORE_PROFILE);
 
     // 2. Create the window
-    GLFWwindow* window = glfwCreateWindow(SCR_WIDTH, SCR_HEIGHT, "Engine 3D - Textured & Lit Cube Render", NULL, NULL);
+    GLFWwindow* window = glfwCreateWindow(SCR_WIDTH, SCR_HEIGHT, "Engine 3D - Textured (.jpg) & Lit Cube Render", NULL, NULL);
     if (window == NULL) {
         std::cout << "Error creating GLFW window" << std::endl;
         glfwTerminate();
@@ -108,7 +109,10 @@ int RunSceneCubeTextured() {
     glEnable(GL_DEPTH_TEST);
 
     // CREATE OUR SHADER PROGRAM
-    Shader ourShader("shaders/basic.vert", "shaders/basic.frag");
+    Shader ourShader("shaders/blinn_phong.vert", "shaders/blinn_phong.frag");
+
+    // VISUALIZER FOR THE LIGHT SOURCE (glowing sphere + direction arrow)
+    LightVisualizer lightVisualizer;
 
     // CREATE CUBE DATA
         // 24 points (4 vertices per face) so each face has its own Normal and UV coordinates
@@ -198,12 +202,13 @@ int RunSceneCubeTextured() {
 
         // Orbit the light around the cube to clearly demonstrate Blinn-Phong lighting
         glm::vec3 lightPos(sin(currentFrame) * 2.5f, 1.5f, cos(currentFrame) * 2.5f);
+        glm::vec3 lightColor(1.0f, 1.0f, 1.0f);
 
         // Send Light properties to the shader
         ourShader.setVec3("light.position", lightPos);
-        ourShader.setVec3("light.ambient", 0.2f, 0.2f, 0.2f);
-        ourShader.setVec3("light.diffuse", 0.8f, 0.8f, 0.8f);
-        ourShader.setVec3("light.specular", 1.0f, 1.0f, 1.0f);
+        ourShader.setVec3("light.ambient", lightColor * 0.2f);
+        ourShader.setVec3("light.diffuse", lightColor * 0.8f);
+        ourShader.setVec3("light.specular", lightColor);
 
         // Send Material properties to the shader
         ourShader.setVec3("material.ambient", 1.0f, 1.0f, 1.0f);
@@ -228,6 +233,9 @@ int RunSceneCubeTextured() {
 
         // DRAW THE CUBE
         myCube.Draw(ourShader);
+
+        // DRAW THE LIGHT SPHERE + DIRECTION ARROW POINTING AT THE CUBE
+        lightVisualizer.Draw(view, projection, lightPos, lightColor, glm::vec3(0.0f, 0.0f, 0.0f), 0.7f);
 
         // Swap the front and back buffers (shows the frame we just drew) and check for events
         glfwSwapBuffers(window);

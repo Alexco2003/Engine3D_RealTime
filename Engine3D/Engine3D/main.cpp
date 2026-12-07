@@ -16,9 +16,9 @@ int main() {
         std::cout << "6. House Environment (.3ds)\n";
         std::cout << "7. Sword Prop (.ms3d)\n";
 		std::cout << "\n=== Milestone 2 ===\n";
-		std::cout << "8. Textured Cube\n";
-		std::cout << "9. Complex Car Koenigsegg with Lighting (.obj)\n";
-		std::cout << "10. Veneno Car (.obj + .mtl) with PNG Textures & Base Colors\n";
+		std::cout << "8. Textured Cube Lit (.jpg Texture)\n";
+		std::cout << "9. Complex Car Koenigsegg (.obj) Lit with Base Colors\n";
+		std::cout << "10. Veneno Car (.obj + .mtl) Lit with .png + .jpeg Textures & Base Colors\n";
         std::cout << "0. Exit Engine\n";
         std::cout << "Select a scene to run: ";
 

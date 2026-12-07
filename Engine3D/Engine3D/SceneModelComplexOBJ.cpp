@@ -70,7 +70,7 @@ int RunSceneModelComplexOBJ() {
     glEnable(GL_DEPTH_TEST);
 
     // CREATE OUR SHADER PROGRAM
-    Shader ourShader("shaders/basic.vert", "shaders/basic.frag");
+    Shader ourShader("shaders/basic_unlit.vert", "shaders/basic_unlit.frag");
 
     // LOAD 3D MODEL WITH ASSIMP
     Model myModel("models/koenigsegg_agera.obj");

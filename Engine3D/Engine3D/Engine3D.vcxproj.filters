@@ -65,6 +65,9 @@
     <ClInclude Include="Camera.h">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="LightVisualizer.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
     <ClInclude Include="Shader.h">
       <Filter>Header Files</Filter>
     </ClInclude>
@@ -82,10 +85,22 @@
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
-    <None Include="shaders\basic.frag">
+    <None Include="shaders\basic_unlit.frag">
       <Filter>Shaders</Filter>
     </None>
-    <None Include="shaders\basic.vert">
+    <None Include="shaders\basic_unlit.vert">
+      <Filter>Shaders</Filter>
+    </None>
+    <None Include="shaders\blinn_phong.frag">
+      <Filter>Shaders</Filter>
+    </None>
+    <None Include="shaders\blinn_phong.vert">
+      <Filter>Shaders</Filter>
+    </None>
+    <None Include="shaders\light_source.frag">
+      <Filter>Shaders</Filter>
+    </None>
+    <None Include="shaders\light_source.vert">
       <Filter>Shaders</Filter>
     </None>
     <None Include="packages.config" />

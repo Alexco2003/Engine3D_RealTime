@@ -70,7 +70,7 @@ int RunSceneCube() {
     glEnable(GL_DEPTH_TEST);
 
     // CREATE OUR SHADER PROGRAM
-    Shader ourShader("shaders/basic.vert", "shaders/basic.frag");
+    Shader ourShader("shaders/basic_unlit.vert", "shaders/basic_unlit.frag");
 
     // CREATE CUBE DATA
     // 8 points (vertices) that make up a cube

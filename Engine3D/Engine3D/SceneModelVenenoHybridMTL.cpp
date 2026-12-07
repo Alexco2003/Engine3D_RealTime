@@ -13,6 +13,7 @@
 #include "Camera.h"
 #include "Shader.h"
 #include "Model.h"
+#include "LightVisualizer.h"
 
 // Window dimensions
 static const unsigned int SCR_WIDTH = 800;
@@ -44,7 +45,7 @@ int RunSceneModelVenenoHybridMTL() {
     glfwWindowHint(GLFW_OPENGL_PROFILE, GLFW_OPENGL_CORE_PROFILE);
 
     // 2. Create the window
-    GLFWwindow* window = glfwCreateWindow(SCR_WIDTH, SCR_HEIGHT, "Engine 3D - Veneno (.obj + .mtl: PNG Textures & Base Colors)", NULL, NULL);
+    GLFWwindow* window = glfwCreateWindow(SCR_WIDTH, SCR_HEIGHT, "Engine 3D - Veneno (.obj + .mtl: .png + .jpeg Textures & Base Colors)", NULL, NULL);
     if (window == NULL) {
         std::cout << "Error creating GLFW window" << std::endl;
         glfwTerminate();
@@ -70,7 +71,10 @@ int RunSceneModelVenenoHybridMTL() {
     glEnable(GL_DEPTH_TEST);
 
     // CREATE OUR SHADER PROGRAM
-    Shader ourShader("shaders/basic.vert", "shaders/basic.frag");
+    Shader ourShader("shaders/blinn_phong.vert", "shaders/blinn_phong.frag");
+
+    // VISUALIZER FOR THE LIGHT SOURCE (glowing sphere + direction arrow)
+    LightVisualizer lightVisualizer;
 
     // LOAD 3D MODEL WITH ASSIMP
     Model myModel("models/venevo/venevo.obj");
@@ -102,10 +106,11 @@ int RunSceneModelVenenoHybridMTL() {
 
         // Light properties (orbiting light above the car)
         glm::vec3 lightPos(sin(currentFrame) * 5.0f, 4.0f, cos(currentFrame) * 5.0f);
+        glm::vec3 lightColor(1.0f, 1.0f, 1.0f);
         ourShader.setVec3("light.position", lightPos);
-        ourShader.setVec3("light.ambient", 0.25f, 0.25f, 0.25f);
-        ourShader.setVec3("light.diffuse", 0.85f, 0.85f, 0.85f);
-        ourShader.setVec3("light.specular", 1.0f, 1.0f, 1.0f);
+        ourShader.setVec3("light.ambient", lightColor * 0.25f);
+        ourShader.setVec3("light.diffuse", lightColor * 0.85f);
+        ourShader.setVec3("light.specular", lightColor);
 
         // Material properties (used if the .obj has no textures, plus specular shine)
         ourShader.setVec3("material.ambient", 0.8f, 0.1f, 0.1f);  // Sporty red fallback
@@ -132,6 +137,9 @@ int RunSceneModelVenenoHybridMTL() {
 
         // DRAW THE MODEL
         myModel.Draw(ourShader);
+
+        // DRAW THE LIGHT SPHERE + DIRECTION ARROW POINTING AT THE CAR
+        lightVisualizer.Draw(view, projection, lightPos, lightColor, glm::vec3(0.0f, 0.0f, 0.0f), 1.2f);
 
         // Swap the front and back buffers (shows the frame we just drew) and check for events
         glfwSwapBuffers(window);
