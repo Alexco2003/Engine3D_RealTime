@@ -12,3 +12,4 @@ int RunSceneCubeTextured();
 int RunSceneModelComplexOBJLit();
 int RunSceneModelVenenoHybridMTL();
 int RunSceneHierarchy();
+int RunSceneOctreeCulling();

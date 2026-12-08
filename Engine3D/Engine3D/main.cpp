@@ -20,6 +20,7 @@ int main() {
 		std::cout << "9. Complex Car Koenigsegg (.obj) Lit with Base Colors\n";
 		std::cout << "10. Veneno Car (.obj + .mtl) Lit with .png + .jpeg Textures & Base Colors\n";
 		std::cout << "11. Hierarchical Scene Graph Demo\n";
+		std::cout << "12. Octree Frustum Culling Demo\n";
         std::cout << "0. Exit Engine\n";
         std::cout << "\nSelect a scene to run: ";
 
@@ -37,6 +38,7 @@ int main() {
         case 9: RunSceneModelComplexOBJLit(); break;
 		case 10: RunSceneModelVenenoHybridMTL(); break;
 		case 11: RunSceneHierarchy(); break;
+		case 12: RunSceneOctreeCulling(); break;
         case 0: std::cout << "Exiting...\n"; break;
         default: std::cout << "Invalid choice! Try again.\n"; break;
         }

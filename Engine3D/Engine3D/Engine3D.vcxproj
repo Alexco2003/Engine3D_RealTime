@@ -146,13 +146,16 @@
     <ClCompile Include="SceneModelPyramidOBJ.cpp" />
     <ClCompile Include="SceneModelVenenoHybridMTL.cpp" />
     <ClCompile Include="SceneModelX.cpp" />
+    <ClCompile Include="SceneOctreeCulling.cpp" />
     <ClCompile Include="stb_image.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Camera.h" />
+    <ClInclude Include="Frustum.h" />
     <ClInclude Include="LightVisualizer.h" />
     <ClInclude Include="Mesh.h" />
     <ClInclude Include="Model.h" />
+    <ClInclude Include="Octree.h" />
     <ClInclude Include="SceneManager.h" />
     <ClInclude Include="SceneNode.h" />
     <ClInclude Include="Shader.h" />

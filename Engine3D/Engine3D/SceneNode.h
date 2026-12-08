@@ -7,6 +7,7 @@
 #include "Mesh.h"
 #include "Model.h"
 #include "Shader.h"
+#include "Frustum.h"
 
 #include <iostream>
 #include <memory>
@@ -56,6 +57,11 @@ public:
     // Optional per-node shader override (e.g. basic_unlit for untextured Milestone 1 props)
     Shader* overrideShader = nullptr;
 
+    // Bounding volumes for spatial partitioning & Frustum/Octree Culling
+    AABB localBounds;
+    AABB worldBounds;
+    bool hasBounds = false;
+
     explicit SceneNode(const std::string& nodeName)
         : name(nodeName) {
     }
@@ -84,45 +90,82 @@ public:
         return nullptr;
     }
 
+    // Computes local-space AABB from the attached Model or Mesh (call after assigning model/mesh)
+    void ComputeLocalBounds() {
+        if (model) {
+            localBounds = AABB::FromModel(*model);
+            hasBounds = true;
+        }
+        else if (mesh) {
+            localBounds = AABB::FromMesh(*mesh);
+            hasBounds = true;
+        }
+        else {
+            hasBounds = false;
+        }
+    }
+
     // Recursively propagates transforms down the hierarchy:
     // WorldMatrix(child) = WorldMatrix(parent) * LocalMatrix(child)
     void Update(const glm::mat4& parentWorldMatrix = glm::mat4(1.0f)) {
         worldMatrix = parentWorldMatrix * localTransform.GetLocalMatrix();
+        if (hasBounds) {
+            worldBounds = localBounds.Transform(worldMatrix);
+        }
         for (auto& child : children) {
             child->Update(worldMatrix);
         }
     }
 
-    // Recursively renders this node (if it has a model or mesh) and all its children
-    void Draw(Shader& shader) const {
-        if (model || mesh) {
-            Shader& activeShader = overrideShader ? *overrideShader : shader;
-            if (overrideShader) {
-                activeShader.use();
-            }
+    // Draws ONLY this node (without recursing into children) - used by Octree culling
+    void DrawSingle(Shader& shader) const {
+        if (!model && !mesh)
+            return;
 
-            activeShader.setMat4("model", worldMatrix);
-            if (!overrideShader) {
-                activeShader.setVec3("material.ambient", fallbackColor);
-                activeShader.setVec3("material.diffuse", fallbackColor);
-                activeShader.setVec3("material.specular", fallbackSpecular);
-                activeShader.setFloat("material.shininess", fallbackShininess);
-            }
-
-            if (model) {
-                model->Draw(activeShader);
-            }
-            if (mesh) {
-                mesh->Draw(activeShader);
-            }
-
-            if (overrideShader) {
-                shader.use();
-            }
+        Shader& activeShader = overrideShader ? *overrideShader : shader;
+        if (overrideShader) {
+            activeShader.use();
         }
 
+        activeShader.setMat4("model", worldMatrix);
+        if (!overrideShader) {
+            activeShader.setVec3("material.ambient", fallbackColor);
+            activeShader.setVec3("material.diffuse", fallbackColor);
+            activeShader.setVec3("material.specular", fallbackSpecular);
+            activeShader.setFloat("material.shininess", fallbackShininess);
+        }
+
+        if (model) {
+            model->Draw(activeShader);
+        }
+        if (mesh) {
+            mesh->Draw(activeShader);
+        }
+
+        if (overrideShader) {
+            shader.use();
+        }
+    }
+
+    // Recursively renders this node (if it has a model or mesh) and all its children
+    void Draw(Shader& shader) const {
+        DrawSingle(shader);
         for (const auto& child : children) {
             child->Draw(shader);
+        }
+    }
+
+    // Collects all renderable nodes in this subtree (used to populate the Octree)
+    void CollectRenderables(std::vector<SceneNode*>& outNodes) {
+        if (model || mesh) {
+            if (!hasBounds) {
+                ComputeLocalBounds();
+                worldBounds = localBounds.Transform(worldMatrix);
+            }
+            outNodes.push_back(this);
+        }
+        for (auto& child : children) {
+            child->CollectRenderables(outNodes);
         }
     }
 
