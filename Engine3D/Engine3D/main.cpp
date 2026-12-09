@@ -1,6 +1,8 @@
 #include <iostream>
 #include "SceneManager.h"
 
+bool g_VSyncEnabled = false;
+
 int main() {
     int choice = -1;
 
@@ -22,6 +24,7 @@ int main() {
 		std::cout << "11. Hierarchical Scene Graph Demo\n";
 		std::cout << "12. Octree Frustum Culling Demo\n";
 		std::cout << "13. XML Scene Loader Demo (scenes/demo_scene.xml)\n";
+		std::cout << "14. 2D GUI System & Interactive Scene Inspector\n";
         std::cout << "0. Exit Engine\n";
         std::cout << "\nSelect a scene to run: ";
 
@@ -41,6 +44,7 @@ int main() {
 		case 11: RunSceneHierarchy(); break;
 		case 12: RunSceneOctreeCulling(); break;
 		case 13: RunSceneXML(); break;
+		case 14: RunSceneGUI(); break;
         case 0: std::cout << "Exiting...\n"; break;
         default: std::cout << "Invalid choice! Try again.\n"; break;
         }

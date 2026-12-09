@@ -150,6 +150,7 @@ int RunSceneOctreeCulling() {
         return -1;
     }
     glfwMakeContextCurrent(window);
+    glfwSwapInterval(g_VSyncEnabled ? 1 : 0);
 
     glfwSetFramebufferSizeCallback(window, framebuffer_size_callback);
     glfwSetCursorPosCallback(window, mouse_callback);

@@ -38,6 +38,7 @@ class SceneNode {
 public:
     std::string name;
     Transform localTransform;
+    Transform initialTransform; // Original transform loaded from XML (for "Reset to XML Default")
     glm::mat4 worldMatrix = glm::mat4(1.0f);
 
     // Hierarchy links

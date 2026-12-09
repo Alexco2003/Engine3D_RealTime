@@ -22,6 +22,7 @@
 // Light configuration parsed from <Light ... />
 struct XmlLightConfig {
     glm::vec3 position = glm::vec3(0.0f, 6.0f, 8.0f);
+    glm::vec3 initialPosition = glm::vec3(0.0f, 6.0f, 8.0f);
     glm::vec3 color = glm::vec3(1.0f, 1.0f, 1.0f);
     float ambient = 0.25f;
     float diffuse = 0.85f;
@@ -101,6 +102,7 @@ public:
         // 2. Parse <Light>
         if (const XmlElement* lightElem = doc->FindChild("Light")) {
             scene->light.position = lightElem->GetVec3("position", scene->light.position);
+            scene->light.initialPosition = scene->light.position;
             scene->light.color = lightElem->GetVec3("color", scene->light.color);
             scene->light.ambient = lightElem->GetFloat("ambient", scene->light.ambient);
             scene->light.diffuse = lightElem->GetFloat("diffuse", scene->light.diffuse);
@@ -159,6 +161,7 @@ private:
         node->localTransform.position = elem.GetVec3("position", glm::vec3(0.0f));
         node->localTransform.rotation = elem.GetVec3("rotation", glm::vec3(0.0f));
         node->localTransform.scale = elem.GetVec3("scale", glm::vec3(1.0f));
+        node->initialTransform = node->localTransform;
 
         // Optional shader choice: shader="lit" (default) | shader="unlit"
         if (elem.GetString("shader", "lit") == "unlit" && unlitShader != nullptr) {

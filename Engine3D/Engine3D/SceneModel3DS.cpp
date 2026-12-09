@@ -51,6 +51,7 @@ int RunSceneModel3DS() {
         return -1;
     }
     glfwMakeContextCurrent(window); // Make this window the main context for OpenGL
+    glfwSwapInterval(g_VSyncEnabled ? 1 : 0);
 
     // Tell GLFW to call these functions whenever the user resizes the window, moves the mouse, or scrolls
     glfwSetFramebufferSizeCallback(window, framebuffer_size_callback);

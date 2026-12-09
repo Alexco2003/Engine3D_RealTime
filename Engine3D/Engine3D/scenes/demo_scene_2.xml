@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Scene name="Night Neon Arena" clearColor="0.06 0.07 0.13">
+    <!-- Elevated wide camera overlooking the neon arena -->
+    <Camera position="0.0 6.5 16.0" yaw="-90.0" pitch="-20.0" speed="9.0" fov="45.0" />
+
+    <!-- Cool Cyan-Blue Neon Light orbiting the arena -->
+    <Light position="0.0 7.5 10.0"
+           color="0.45 0.85 1.0"
+           ambient="0.22"
+           diffuse="0.90"
+           specular="1.0"
+           orbit="true"
+           orbitRadius="10.5"
+           orbitSpeed="0.65"
+           target="0.0 0.5 0.0" />
+
+    <!-- Spatial Octree Culling -->
+    <Octree enabled="true"
+            boundsMin="-24.0 -8.0 -24.0"
+            boundsMax="24.0 16.0 24.0"
+            maxDepth="4"
+            maxObjectsPerNode="4" />
+
+    <SceneGraph>
+        <!-- Center Turntable with Koenigsegg as the Hero Car -->
+        <Node name="NeonTurntable" position="0.0 0.0 0.0" spinSpeed="0.0 -25.0 0.0">
+            <Node name="CenterPlatform" type="cube" texture="textures/wood.jpg" position="0.0 -0.15 0.0" scale="5.5 0.3 5.5" />
+            <Node name="KoenigseggHero" type="model" path="models/koenigsegg/koenigsegg.obj" position="0.0 0.0 0.0" scale="0.1 0.1 0.1" />
+
+            <!-- Twin Orbiting Pyramids -->
+            <Node name="TwinOrbitPivot" position="0.0 2.5 0.0" spinSpeed="0.0 70.0 0.0">
+                <Node name="NeonPyramidA" type="model" path="models/pyramid.obj" loadTextures="false"
+                      color="1.0 0.2 0.75" specular="1.0 0.8 1.0" shininess="96.0"
+                      position="3.4 0.0 0.0" scale="0.6 0.6 0.6" spinSpeed="30.0 120.0 0.0" />
+                <Node name="NeonPyramidB" type="model" path="models/pyramid.obj" loadTextures="false"
+                      color="0.2 1.0 0.75" specular="0.8 1.0 1.0" shininess="96.0"
+                      position="-3.4 0.0 0.0" scale="0.6 0.6 0.6" spinSpeed="-30.0 -120.0 0.0" />
+            </Node>
+        </Node>
+
+        <!-- Back-Left Veneno Display -->
+        <Node name="VenenoCorner" position="-7.5 0.0 -6.0" rotation="0.0 35.0 0.0">
+            <Node name="VenenoBase" type="cube" texture="textures/wood.jpg" position="0.0 -0.15 0.0" scale="5.0 0.3 5.0" />
+            <Node name="VenenoDisplay" type="model" path="models/venevo/venevo.obj" position="0.0 0.0 0.0" scale="0.1 0.1 0.1" />
+        </Node>
+
+        <!-- Back-Right Giant Boxman Guardian -->
+        <Node name="GuardianCorner" position="7.5 0.0 -6.0" rotation="0.0 -35.0 0.0">
+            <Node name="GuardianBase" type="cube" texture="textures/wood.jpg" position="0.0 -0.15 0.0" scale="4.5 0.3 4.5" />
+            <Node name="BoxmanGuardian" type="model" path="models/boxman.x" loadTextures="false"
+                  color="0.95 0.35 0.25" specular="1.0 0.8 0.7" shininess="64.0"
+                  position="0.0 0.0 0.0" scale="0.02 0.02 0.02" spinSpeed="0.0 40.0 0.0" />
+            <Node name="GuardianSword" type="model" path="models/sword.ms3d" loadTextures="false" shader="unlit"
+                  position="0.0 3.2 0.0" scale="0.07 0.07 0.07" bobAmplitude="0.3" bobSpeed="3.0" />
+        </Node>
+    </SceneGraph>
+</Scene>

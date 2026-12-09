@@ -1,5 +1,8 @@
 #pragma once
 
+// Global engine setting: false = V-Sync OFF (uncapped FPS), true = V-Sync ON
+extern bool g_VSyncEnabled;
+
 // Function declarations for different scene runs
 int RunSceneBlank();
 int RunSceneCube();
@@ -14,3 +17,4 @@ int RunSceneModelVenenoHybridMTL();
 int RunSceneHierarchy();
 int RunSceneOctreeCulling();
 int RunSceneXML();
+int RunSceneGUI();
