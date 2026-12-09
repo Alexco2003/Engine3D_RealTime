@@ -71,12 +71,12 @@
   </ImportGroup>
   <PropertyGroup Label="UserMacros" />
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
-    <IncludePath>D:\GMRV Projects\Engine3D_RealTime\Engine3D\Engine3D\Dependencies\include;D:\GMRV Projects\Engine3D_RealTime\Engine3D\Engine3D\Dependencies\imgui;$(IncludePath)</IncludePath>
-    <LibraryPath>D:\GMRV Projects\Engine3D_RealTime\Engine3D\Engine3D\Dependencies\lib;$(LibraryPath)</LibraryPath>
+    <IncludePath>$(ProjectDir)Dependencies\include;$(ProjectDir)Dependencies\imgui;$(IncludePath)</IncludePath>
+    <LibraryPath>$(ProjectDir)Dependencies\lib;$(LibraryPath)</LibraryPath>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
-    <IncludePath>D:\GMRV Projects\Engine3D_RealTime\Engine3D\Engine3D\Dependencies\include;D:\GMRV Projects\Engine3D_RealTime\Engine3D\Engine3D\Dependencies\imgui;$(IncludePath)</IncludePath>
-    <LibraryPath>D:\GMRV Projects\Engine3D_RealTime\Engine3D\Engine3D\Dependencies\lib;$(LibraryPath)</LibraryPath>
+    <IncludePath>$(ProjectDir)Dependencies\include;$(ProjectDir)Dependencies\imgui;$(IncludePath)</IncludePath>
+    <LibraryPath>$(ProjectDir)Dependencies\lib;$(LibraryPath)</LibraryPath>
   </PropertyGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
     <ClCompile>

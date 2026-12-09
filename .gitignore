@@ -100,7 +100,10 @@ bld/
 *.nupkg
 *.p7s
 
-!**/models/*.obj
+!**/models/**/*.obj
 
 # SVN
 .svn/
+
+# ImGui layout cache
+imgui.ini
