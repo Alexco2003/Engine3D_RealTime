@@ -56,20 +56,21 @@ public:
     }
 
     // Function to draw the mesh on the screen
-    void Draw(Shader& shader) {
+    // If ignoreMeshMaterial is true, keeps the shader's current material uniforms (e.g. XML color override)
+    void Draw(Shader& shader, bool ignoreMeshMaterial = false) {
 
         unsigned int diffuseNr = 1;
         unsigned int specularNr = 1;
 
-        if (hasMaterial) {
+        if (hasMaterial && !ignoreMeshMaterial) {
             shader.setVec3("material.specular", material.specular);
             shader.setFloat("material.shininess", material.shininess);
         }
 
         if (textures.empty()) {
-            // Tell the shader this mesh has no texture, so it uses the .mtl color
+            // Tell the shader this mesh has no texture, so it uses the .mtl or override color
             shader.setBool("hasTexture", false);
-            if (hasMaterial) {
+            if (hasMaterial && !ignoreMeshMaterial) {
                 shader.setVec3("material.ambient", material.diffuse);
                 shader.setVec3("material.diffuse", material.diffuse);
             }

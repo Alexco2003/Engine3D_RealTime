@@ -35,9 +35,9 @@ public:
     }
 
     // Draws all the meshes that make up this model
-    void Draw(Shader& shader) {
+    void Draw(Shader& shader, bool ignoreMeshMaterial = false) {
         for (unsigned int i = 0; i < meshes.size(); i++)
-            meshes[i].Draw(shader);
+            meshes[i].Draw(shader, ignoreMeshMaterial);
     }
 
 private:

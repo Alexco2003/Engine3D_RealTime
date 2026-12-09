@@ -49,13 +49,16 @@ public:
     std::shared_ptr<Mesh> mesh;
     std::string modelPath; // Kept for debugging / XML serialization
 
-    // Default material fallback (used if the attached mesh/model has no .mtl material)
+    // Default material fallback (used if the attached mesh/model has no .mtl material,
+    // or forces the color when overrideMaterialColor is true, e.g. via XML color="...")
     glm::vec3 fallbackColor = glm::vec3(0.8f, 0.8f, 0.8f);
     glm::vec3 fallbackSpecular = glm::vec3(0.5f, 0.5f, 0.5f);
     float fallbackShininess = 32.0f;
+    bool overrideMaterialColor = false;
 
     // Optional per-node shader override (e.g. basic_unlit for untextured Milestone 1 props)
     Shader* overrideShader = nullptr;
+    bool visible = true;
 
     // Bounding volumes for spatial partitioning & Frustum/Octree Culling
     AABB localBounds;
@@ -119,7 +122,7 @@ public:
 
     // Draws ONLY this node (without recursing into children) - used by Octree culling
     void DrawSingle(Shader& shader) const {
-        if (!model && !mesh)
+        if (!visible || (!model && !mesh))
             return;
 
         Shader& activeShader = overrideShader ? *overrideShader : shader;
@@ -136,10 +139,10 @@ public:
         }
 
         if (model) {
-            model->Draw(activeShader);
+            model->Draw(activeShader, overrideMaterialColor);
         }
         if (mesh) {
-            mesh->Draw(activeShader);
+            mesh->Draw(activeShader, overrideMaterialColor);
         }
 
         if (overrideShader) {
@@ -149,6 +152,8 @@ public:
 
     // Recursively renders this node (if it has a model or mesh) and all its children
     void Draw(Shader& shader) const {
+        if (!visible)
+            return;
         DrawSingle(shader);
         for (const auto& child : children) {
             child->Draw(shader);
@@ -157,6 +162,8 @@ public:
 
     // Collects all renderable nodes in this subtree (used to populate the Octree)
     void CollectRenderables(std::vector<SceneNode*>& outNodes) {
+        if (!visible)
+            return;
         if (model || mesh) {
             if (!hasBounds) {
                 ComputeLocalBounds();

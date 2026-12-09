@@ -19,6 +19,10 @@
     <Filter Include="Scenes">
       <UniqueIdentifier>{017b3463-c3c1-4e80-8853-752fb0b436e4}</UniqueIdentifier>
     </Filter>
+    <Filter Include="XML Scenes">
+      <UniqueIdentifier>{8a7c4b12-9f31-4d5e-b219-6c4e8a10f7d3}</UniqueIdentifier>
+      <Extensions>xml</Extensions>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="glad.c">
@@ -66,6 +70,9 @@
     <ClCompile Include="SceneOctreeCulling.cpp">
       <Filter>Scenes</Filter>
     </ClCompile>
+    <ClCompile Include="SceneXML.cpp">
+      <Filter>Scenes</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Camera.h">
@@ -98,6 +105,12 @@
     <ClInclude Include="stb_image.h">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="XmlParser.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="XmlSceneLoader.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <None Include="shaders\basic_unlit.frag">
@@ -119,5 +132,8 @@
       <Filter>Shaders</Filter>
     </None>
     <None Include="packages.config" />
+    <None Include="scenes\demo_scene.xml">
+      <Filter>XML Scenes</Filter>
+    </None>
   </ItemGroup>
 </Project>

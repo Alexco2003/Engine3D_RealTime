@@ -147,6 +147,7 @@
     <ClCompile Include="SceneModelVenenoHybridMTL.cpp" />
     <ClCompile Include="SceneModelX.cpp" />
     <ClCompile Include="SceneOctreeCulling.cpp" />
+    <ClCompile Include="SceneXML.cpp" />
     <ClCompile Include="stb_image.cpp" />
   </ItemGroup>
   <ItemGroup>
@@ -160,9 +161,12 @@
     <ClInclude Include="SceneNode.h" />
     <ClInclude Include="Shader.h" />
     <ClInclude Include="stb_image.h" />
+    <ClInclude Include="XmlParser.h" />
+    <ClInclude Include="XmlSceneLoader.h" />
   </ItemGroup>
   <ItemGroup>
     <None Include="packages.config" />
+    <None Include="scenes\demo_scene.xml" />
     <None Include="shaders\basic_unlit.frag" />
     <None Include="shaders\basic_unlit.vert" />
     <None Include="shaders\blinn_phong.frag" />

@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Scene name="XML Showroom Demo" clearColor="0.14 0.19 0.23">
+    <!-- Initial FPS Camera settings -->
+    <Camera position="0.0 4.5 14.0" yaw="-90.0" pitch="-15.0" speed="8.0" fov="45.0" />
+
+    <!-- Blinn-Phong Point Light -->
+    <Light position="0.0 6.5 9.0"
+           color="1.0 0.98 0.92"
+           ambient="0.25"
+           diffuse="0.85"
+           specular="1.0"
+           orbit="true"
+           orbitRadius="9.5"
+           orbitSpeed="0.45"
+           target="0.0 0.5 0.0" />
+
+    <!-- Octree Frustum Culling configuration -->
+    <Octree enabled="true"
+            boundsMin="-24.0 -8.0 -24.0"
+            boundsMax="24.0 16.0 24.0"
+            maxDepth="4"
+            maxObjectsPerNode="4" />
+
+    <!-- Hierarchical Scene Graph loaded dynamically from XML -->
+    <SceneGraph>
+        <!-- Center Rotating Showroom Turntable -->
+        <Node name="TurntablePivot" position="0.0 0.0 0.0" rotation="0.0 0.0 0.0" scale="1.0 1.0 1.0" spinSpeed="0.0 18.0 0.0">
+            <Node name="TurntableBase" type="cube" texture="textures/wood.jpg" position="0.0 -0.15 0.0" scale="5.2 0.3 5.2" />
+            <Node name="HeroVeneno" type="model" path="models/venevo/venevo.obj" position="0.0 0.0 0.0" scale="0.1 0.1 0.1" />
+
+            <!-- Floating Unlit Prop (showcases shader="unlit" + bobAmplitude/bobSpeed) -->
+            <Node name="FloatingSword" type="model" path="models/sword.ms3d" loadTextures="false" shader="unlit"
+                  position="0.0 2.4 0.0" scale="0.06 0.06 0.06" bobAmplitude="0.25" bobSpeed="2.5" />
+
+            <!-- Nested Orbiting Hierarchy (showcases 3-axis spinSpeed="45 85 0") -->
+            <Node name="OrbitArmPivot" position="0.0 2.2 0.0" spinSpeed="0.0 50.0 0.0">
+                <Node name="SatelliteCube" type="cube" texture="textures/wood.jpg" position="3.2 0.0 0.0" scale="0.65 0.65 0.65" spinSpeed="45.0 85.0 0.0">
+                    <Node name="MoonPyramid" type="model" path="models/pyramid.obj" loadTextures="false"
+                          color="1.0 0.5 0.2" specular="1.0 0.85 0.6" shininess="64.0"
+                          position="1.8 0.0 0.0" scale="0.45 0.45 0.45" spinSpeed="0.0 130.0 0.0" />
+                </Node>
+            </Node>
+        </Node>
+
+        <!-- Right Showroom Stand (Koenigsegg) -->
+        <Node name="RightStandPivot" position="8.2 0.0 0.0" rotation="0.0 -30.0 0.0">
+            <Node name="RightStandBase" type="cube" texture="textures/wood.jpg" position="0.0 -0.15 0.0" scale="5.2 0.3 5.2" />
+            <Node name="Koenigsegg" type="model" path="models/koenigsegg/koenigsegg.obj" position="0.0 0.0 0.0" scale="0.1 0.1 0.1" />
+        </Node>
+
+        <!-- Left Showroom Stand (Boxman Statue) -->
+        <Node name="LeftStandPivot" position="-8.2 0.0 0.0" rotation="0.0 30.0 0.0">
+            <Node name="LeftStandBase" type="cube" texture="textures/wood.jpg" position="0.0 -0.15 0.0" scale="5.2 0.3 5.2" />
+            <Node name="BoxmanStatue" type="model" path="models/boxman.x" loadTextures="false"
+                  color="0.3 0.72 0.95" specular="0.8 0.9 1.0" shininess="48.0"
+                  position="0.0 0.0 0.0" scale="0.015 0.015 0.015" spinSpeedY="-35.0" />
+        </Node>
+
+        <!-- Background Landmark -->
+        <Node name="BackgroundPyramid" type="model" path="models/pyramid.obj" loadTextures="false"
+              color="1 0.78 0.2" specular="1.0 0.9 0.5" shininess="48.0"
+              position="0.0 1.5 -10.0" scale="2.0 2.0 2.0" />
+    </SceneGraph>
+</Scene>

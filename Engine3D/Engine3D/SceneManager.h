@@ -13,3 +13,4 @@ int RunSceneModelComplexOBJLit();
 int RunSceneModelVenenoHybridMTL();
 int RunSceneHierarchy();
 int RunSceneOctreeCulling();
+int RunSceneXML();

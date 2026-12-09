@@ -21,6 +21,7 @@ int main() {
 		std::cout << "10. Veneno Car (.obj + .mtl) Lit with .png + .jpeg Textures & Base Colors\n";
 		std::cout << "11. Hierarchical Scene Graph Demo\n";
 		std::cout << "12. Octree Frustum Culling Demo\n";
+		std::cout << "13. XML Scene Loader Demo (scenes/demo_scene.xml)\n";
         std::cout << "0. Exit Engine\n";
         std::cout << "\nSelect a scene to run: ";
 
@@ -39,6 +40,7 @@ int main() {
 		case 10: RunSceneModelVenenoHybridMTL(); break;
 		case 11: RunSceneHierarchy(); break;
 		case 12: RunSceneOctreeCulling(); break;
+		case 13: RunSceneXML(); break;
         case 0: std::cout << "Exiting...\n"; break;
         default: std::cout << "Invalid choice! Try again.\n"; break;
         }
